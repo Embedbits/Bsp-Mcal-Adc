@@ -67,7 +67,7 @@ _Static_assert( ADC_PERIPH_CNT == ( sizeof(adc_IsrIrqConfig) / sizeof(adc_IsrIrq
  * \brief Checks ISR related part of the data transfer configuration
  *
  * \param periphId   [in]: ADC peripheral identification, value from \ref adc_PeriphId_t
- * \param dataConfig [in]: Pointer to data transfer configuration. Must not be NULL.
+ * \param dataConfig [in]: Pointer to data transfer configuration. Must not be ADC_NULL_PTR.
  *
  * \return Returns \ref ADC_REQUEST_OK if the ADC interrupt is available for the peripheral.
  *         Otherwise returns \ref ADC_REQUEST_ERROR.
@@ -120,6 +120,10 @@ adc_RequestState_t Adc_Isr_Init( adc_PeriphId_t periphId )
     if( ADC_REQUEST_OK == retState )
     {
         retState = Adc_Isr_Check_Config( periphId, &xferCtx->Config );
+    }
+    else
+    {
+        /* Previous step failed */
     }
 
     if( ADC_REQUEST_OK == retState )
