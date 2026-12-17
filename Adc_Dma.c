@@ -31,9 +31,9 @@
 typedef struct
 {
     dma_PeriphReqId_t Request;       /**< DMAMUX request of the ADC                   */
-    dma_IsrCallback   XferCpltIsr;   /**< Transfer complete handler of the peripheral */
-    dma_IsrCallback   HalfXferIsr;   /**< Half transfer handler of the peripheral     */
-    dma_IsrCallback   ErrorIsr;      /**< Transfer error handler of the peripheral    */
+    dma_IsrCallback_t XferCpltIsr;   /**< Transfer complete handler of the peripheral */
+    dma_IsrCallback_t HalfXferIsr;   /**< Half transfer handler of the peripheral     */
+    dma_IsrCallback_t ErrorIsr;      /**< Transfer error handler of the peripheral    */
 }   adc_DmaReqConfig_t;
 
 
@@ -120,7 +120,7 @@ static adc_DmaChannelState_t adc_DmaChannelState[ ADC_PERIPH_CNT ];
  * \brief Checks DMA related part of the data transfer configuration
  *
  * \param periphId   [in]: ADC peripheral identification, value from \ref adc_PeriphId_t
- * \param dataConfig [in]: Pointer to data transfer configuration. Must not be NULL.
+ * \param dataConfig [in]: Pointer to data transfer configuration. Must not be ADC_NULL_PTR.
  *
  * \return Returns \ref ADC_REQUEST_OK if the ADC interrupt is available, DMA channel exists,
  *         DMA priority is valid, DataBuffer is set and BufferSize is not 0. Otherwise returns \ref ADC_REQUEST_ERROR.
@@ -182,10 +182,18 @@ adc_RequestState_t Adc_Dma_Init( adc_PeriphId_t periphId )
     {
         retState = Adc_Get_XferContext( periphId, &xferCtx );
     }
+    else
+    {
+        /* Previous step failed */
+    }
 
     if( ADC_REQUEST_OK == retState )
     {
         retState = Adc_Dma_Check_Config( periphId, &xferCtx->Config );
+    }
+    else
+    {
+        /* Previous step failed */
     }
 
     /* --- ADC DMA requests: circular buffer keeps requesting after the last transfer --- */
@@ -201,6 +209,10 @@ adc_RequestState_t Adc_Dma_Init( adc_PeriphId_t periphId )
         }
 
         retState = Adc_Dma_Set_Request( periphId, llDmaMode );
+    }
+    else
+    {
+        /* Previous step failed */
     }
 
     /* --- DMA channel --- */
@@ -242,6 +254,10 @@ adc_RequestState_t Adc_Dma_Init( adc_PeriphId_t periphId )
         {
             dmaState = Dma_Init( &dmaConfig );
         }
+        else
+        {
+            /* Previous step failed */
+        }
 
         if( DMA_REQUEST_OK == dmaState )
         {
@@ -251,10 +267,18 @@ adc_RequestState_t Adc_Dma_Init( adc_PeriphId_t periphId )
 
             dmaState = Dma_Set_TransferCompleteIrqActive( dmaPeriph, dmaChannel );
         }
+        else
+        {
+            /* Previous step failed */
+        }
 
         if( DMA_REQUEST_OK == dmaState )
         {
             dmaState = Dma_Set_TransferErrorIrqActive( dmaPeriph, dmaChannel );
+        }
+        else
+        {
+            /* Previous step failed */
         }
 
         if( DMA_REQUEST_OK == dmaState )
@@ -268,10 +292,18 @@ adc_RequestState_t Adc_Dma_Init( adc_PeriphId_t periphId )
                 dmaState = Dma_Set_HalfTransferIrqInactive( dmaPeriph, dmaChannel );
             }
         }
+        else
+        {
+            /* Previous step failed */
+        }
 
         if( DMA_REQUEST_OK == dmaState )
         {
             dmaState = Dma_Set_InterruptActive( dmaPeriph, dmaChannel );
+        }
+        else
+        {
+            /* Previous step failed */
         }
 
         if( DMA_REQUEST_OK == dmaState )
@@ -283,10 +315,18 @@ adc_RequestState_t Adc_Dma_Init( adc_PeriphId_t periphId )
             retState = ADC_REQUEST_ERROR;
         }
     }
+    else
+    {
+        /* Previous step failed */
+    }
 
     if( ADC_REQUEST_OK == retState )
     {
         retState = Adc_Isr_Init( periphId );
+    }
+    else
+    {
+        /* Previous step failed */
     }
 
     return ( retState );
@@ -322,20 +362,36 @@ adc_RequestState_t Adc_Dma_Deinit( adc_PeriphId_t periphId )
             {
                 dmaState = Dma_Set_TransferCompleteIrqInactive( dmaPeriph, dmaChannel );
             }
+            else
+            {
+                /* Previous step failed */
+            }
 
             if( DMA_REQUEST_OK == dmaState )
             {
                 dmaState = Dma_Set_HalfTransferIrqInactive( dmaPeriph, dmaChannel );
+            }
+            else
+            {
+                /* Previous step failed */
             }
 
             if( DMA_REQUEST_OK == dmaState )
             {
                 dmaState = Dma_Set_TransferErrorIrqInactive( dmaPeriph, dmaChannel );
             }
+            else
+            {
+                /* Previous step failed */
+            }
 
             if( DMA_REQUEST_OK == dmaState )
             {
                 dmaState = Dma_Set_InterruptInactive( dmaPeriph, dmaChannel );
+            }
+            else
+            {
+                /* Previous step failed */
             }
 
             if( DMA_REQUEST_OK == dmaState )
@@ -356,10 +412,18 @@ adc_RequestState_t Adc_Dma_Deinit( adc_PeriphId_t periphId )
         {
             retState = Adc_Dma_Set_Request( periphId, LL_ADC_REG_DMA_TRANSFER_NONE );
         }
+        else
+        {
+            /* Previous step failed */
+        }
 
         if( ADC_REQUEST_OK == retState )
         {
             retState = Adc_Isr_Deinit( periphId );
+        }
+        else
+        {
+            /* Previous step failed */
         }
     }
     else
@@ -393,6 +457,10 @@ adc_RequestState_t Adc_Dma_Start( adc_PeriphId_t periphId )
     {
         retState = Adc_Get_XferContext( periphId, &xferCtx );
     }
+    else
+    {
+        /* Previous step failed */
+    }
 
     if( ( ADC_REQUEST_OK      == retState                                    ) &&
         ( ADC_FUNCTION_ACTIVE == adc_DmaChannelState[ periphId ].Initialized )    )
@@ -409,10 +477,18 @@ adc_RequestState_t Adc_Dma_Start( adc_PeriphId_t periphId )
         {
             retState = Adc_Dma_Set_Request( periphId, LL_ADC_REG_DMA_TRANSFER_NONE );
         }
+        else
+        {
+            /* Previous step failed */
+        }
 
         if( ADC_REQUEST_OK == retState )
         {
             retState = Adc_Dma_Set_Request( periphId, llDmaMode );
+        }
+        else
+        {
+            /* Previous step failed */
         }
 
         if( ADC_REQUEST_OK == retState )
@@ -423,15 +499,27 @@ adc_RequestState_t Adc_Dma_Start( adc_PeriphId_t periphId )
             {
                 dmaState = Dma_Set_MemoryAddr( dmaPeriph, dmaChannel, (dma_MemoryAddr_t)xferCtx->Config.DataBuffer );
             }
+            else
+            {
+                /* Previous step failed */
+            }
 
             if( DMA_REQUEST_OK == dmaState )
             {
                 dmaState = Dma_Set_DataCount( dmaPeriph, dmaChannel, (dma_DataCount_t)xferCtx->Config.BufferSize );
             }
+            else
+            {
+                /* Previous step failed */
+            }
 
             if( DMA_REQUEST_OK == dmaState )
             {
                 dmaState = Dma_Set_TransferActive( dmaPeriph, dmaChannel );
+            }
+            else
+            {
+                /* Previous step failed */
             }
 
             if( DMA_REQUEST_OK == dmaState )
@@ -442,6 +530,10 @@ adc_RequestState_t Adc_Dma_Start( adc_PeriphId_t periphId )
             {
                 retState = ADC_REQUEST_ERROR;
             }
+        }
+        else
+        {
+            /* Previous step failed */
         }
     }
     else

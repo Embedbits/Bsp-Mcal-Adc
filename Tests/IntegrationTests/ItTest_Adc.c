@@ -233,7 +233,7 @@ void It_Adc_Init_ClockConfiguration_ReadBack( void )
  * \brief   Adc_Init() on target rejects invalid configurations.
  *
  * \details Calls Adc_Init() with:
- * - NULL configuration,
+ * - ADC_NULL_PTR configuration,
  * - VREF channel with 47.5 cycles sampling time (1.1 us, below VREFINT minimum 4 us),
  * - HCLK / 2 (85 MHz, ADC clock above maximum),
  * - VREF input on channel 3 (channel without internal connection),
