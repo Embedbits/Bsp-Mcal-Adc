@@ -290,7 +290,7 @@ void It_Adc_Init_ClockConfiguration_ReadBack( void )
  * \brief   Adc_Init() on target rejects invalid configurations.
  *
  * \details Calls Adc_Init() with:
- * - NULL configuration,
+ * - ADC_NULL_PTR configuration,
  * - VREF channel with 47.5 cycles sampling time (2.4 us / 1.6 us, below VREFINT minimum 4 us),
  * - clock source PLLSAI1 R (output not enabled by Rcc_Init; the source is not in the list of
  *   STM32L41x / L42x - the case is not built there),
