@@ -55,7 +55,7 @@ static volatile adc_FunctionState_t adc_IsrUsers[ ADC_PERIPH_CNT ];
  * \note  ADC interrupt is available for every STM32F4 ADC peripheral.
  *
  * \param periphId   [in]: ADC peripheral identification, value from \ref adc_PeriphId_t
- * \param dataConfig [in]: Pointer to data transfer configuration. Must not be NULL.
+ * \param dataConfig [in]: Pointer to data transfer configuration. Must not be ADC_NULL_PTR.
  *
  * \return Returns \ref ADC_REQUEST_OK if the configuration is valid. Otherwise returns
  *         \ref ADC_REQUEST_ERROR.
@@ -100,6 +100,10 @@ adc_RequestState_t Adc_Isr_Init( adc_PeriphId_t periphId )
     if( ADC_REQUEST_OK == retState )
     {
         retState = Adc_Isr_Check_Config( periphId, &xferCtx->Config );
+    }
+    else
+    {
+        /* Previous step failed */
     }
 
     if( ADC_REQUEST_OK == retState )
@@ -362,15 +366,27 @@ static uint32_t Adc_Isr_Get_FlagMask( uint32_t llItMask )
     {
         flagMask |= LL_ADC_FLAG_EOCS;
     }
+    else
+    {
+        /* No action required */
+    }
 
     if( 0u != ( llItMask & LL_ADC_IT_OVR ) )
     {
         flagMask |= LL_ADC_FLAG_OVR;
     }
+    else
+    {
+        /* No action required */
+    }
 
     if( 0u != ( llItMask & LL_ADC_IT_JEOS ) )
     {
         flagMask |= LL_ADC_FLAG_JEOS;
+    }
+    else
+    {
+        /* No action required */
     }
 
     return ( flagMask );
@@ -397,6 +413,10 @@ static adc_RequestState_t Adc_Isr_Handler( adc_PeriphId_t periphId )
     if( ADC_REQUEST_OK == retState )
     {
         retState = Adc_Get_XferContext( periphId, &xferCtx );
+    }
+    else
+    {
+        /* Previous step failed */
     }
 
     if( ADC_REQUEST_OK == retState )

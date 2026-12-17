@@ -184,7 +184,7 @@ void setUp( void )
 
     Ut_Adc_Release();
 
-    utAdc_Isr         = NULL;
+    utAdc_Isr         = ADC_NULL_PTR;
     utAdc_GpioInitCnt = 0u;
     utAdc_DmaInitCnt  = 0u;
     utAdc_RccClkState = RCC_FUNCTION_ACTIVE;
@@ -225,7 +225,7 @@ void Ut_Adc_Get_ModuleVersion_ReturnsVersion( void )
 /* ============================ INITIALIZATION ============================== */
 
 /**
- * \brief   Adc_Init() rejects NULL configuration and invalid clock source.
+ * \brief   Adc_Init() rejects ADC_NULL_PTR configuration and invalid clock source.
  *
  * \par Expected results
  * - ADC_REQUEST_ERROR, no RCC clock is enabled (no Rcc_Set_PeriphActive expected).
@@ -234,7 +234,7 @@ void Ut_Adc_Init_NullOrInvalidClockSource_ReturnsError( void )
 {
     adc_Config_t config = Ut_Adc_Get_Config();
 
-    TEST_ASSERT_EQUAL( ADC_REQUEST_ERROR, Adc_Init( NULL ) );
+    TEST_ASSERT_EQUAL( ADC_REQUEST_ERROR, Adc_Init( ADC_NULL_PTR ) );
 
     config.ClockSource = ADC_CLK_SRC_CNT;
     TEST_ASSERT_EQUAL( ADC_REQUEST_ERROR, Adc_Init( &config ) );
@@ -395,7 +395,7 @@ void Ut_Adc_Set_ClockSource_InvalidOrEnabled_ReturnsError( void )
     UT_ADC_REG->CR2 = ADC_CR2_ADON;
     TEST_ASSERT_EQUAL( ADC_REQUEST_ERROR, Adc_Set_ClockSource( ADC_CLK_SRC_PCLK2 ) );
 
-    TEST_ASSERT_EQUAL( ADC_REQUEST_ERROR, Adc_Get_ClockSource( NULL ) );
+    TEST_ASSERT_EQUAL( ADC_REQUEST_ERROR, Adc_Get_ClockSource( ADC_NULL_PTR ) );
     TEST_ASSERT_EQUAL( ADC_REQUEST_OK, Adc_Get_ClockSource( &clkSrc ) );
     TEST_ASSERT_EQUAL( ADC_CLK_SRC_PCLK2, clkSrc );
 }
@@ -435,7 +435,7 @@ void Ut_Adc_Set_ClockDivider_Options_RegisterAndReadBack( void )
     TEST_ASSERT_EQUAL( ADC_REQUEST_ERROR, Adc_Set_ClockDivider( ADC_CLK_DIV_4 ) );
     TEST_ASSERT_EQUAL_HEX32( LL_ADC_CLOCK_SYNC_PCLK_DIV8, UT_ADC_COMMON->CCR & ADC_CCR_ADCPRE );
 
-    TEST_ASSERT_EQUAL( ADC_REQUEST_ERROR, Adc_Get_ClockDivider( NULL ) );
+    TEST_ASSERT_EQUAL( ADC_REQUEST_ERROR, Adc_Get_ClockDivider( ADC_NULL_PTR ) );
 }
 
 /* ======================== PERIPHERAL CONFIGURATION ======================== */
@@ -443,7 +443,7 @@ void Ut_Adc_Set_ClockDivider_Options_RegisterAndReadBack( void )
 /**
  * \brief   Adc_PeriphInit() rejects invalid configurations before any register access.
  *
- * \details NULL, regular sequence length 17, no channel, invalid trigger, resolution,
+ * \details ADC_NULL_PTR, regular sequence length 17, no channel, invalid trigger, resolution,
  *          edge and injected sequence length 5.
  *
  * \par Expected results
@@ -456,7 +456,7 @@ void Ut_Adc_PeriphInit_InvalidConfig_ReturnsErrorWithoutAccess( void )
     Rcc_Get_PeriphClk_StubWithCallback( Ut_Adc_RccGetClkStub );
     Ut_Adc_Set_ClockDiv4();
 
-    TEST_ASSERT_EQUAL( ADC_REQUEST_ERROR, Adc_PeriphInit( NULL ) );
+    TEST_ASSERT_EQUAL( ADC_REQUEST_ERROR, Adc_PeriphInit( ADC_NULL_PTR ) );
 
     config = Ut_Adc_Get_PeriphConfig( ADC_TRANSFER_MODE_POLL, 0u );
     config.RegChannelsCnt = ADC_REG_SEQUENCE_CNT + 1u;
@@ -955,7 +955,7 @@ void Ut_Adc_Set_RegStart_ManualPolling_SwStartAndDataRead( void )
     TEST_ASSERT_EQUAL_HEX16( 0x5A5u, data );
 
     TEST_ASSERT_EQUAL( ADC_REQUEST_OK, Adc_Set_RegStart( UT_ADC_PERIPH ) );
-    TEST_ASSERT_EQUAL( ADC_REQUEST_ERROR, Adc_Get_RegData( UT_ADC_PERIPH, NULL ) );
+    TEST_ASSERT_EQUAL( ADC_REQUEST_ERROR, Adc_Get_RegData( UT_ADC_PERIPH, ADC_NULL_PTR ) );
 }
 
 
@@ -1053,7 +1053,7 @@ void Ut_Adc_Set_Trigger_SoftwareExternal_EdgeAndModeHandled( void )
 
     TEST_ASSERT_EQUAL( ADC_REQUEST_ERROR, Adc_Set_TriggerSrc( UT_ADC_PERIPH, ADC_REG_TRIGGER_CNT ) );
     TEST_ASSERT_EQUAL( ADC_REQUEST_ERROR, Adc_Set_TriggerMode( UT_ADC_PERIPH, ADC_REG_TRIGGER_MODE_CNT ) );
-    TEST_ASSERT_EQUAL( ADC_REQUEST_ERROR, Adc_Get_TriggerSrc( UT_ADC_PERIPH, NULL ) );
+    TEST_ASSERT_EQUAL( ADC_REQUEST_ERROR, Adc_Get_TriggerSrc( UT_ADC_PERIPH, ADC_NULL_PTR ) );
 }
 
 
@@ -1505,7 +1505,7 @@ void Ut_Adc_Isr_DmaOverrun_RegularGroupStopped( void )
  *
  * \par Expected results
  * - POLL -> ISR: ADC_REQUEST_OK, NVIC interrupt configured, read back ISR mode.
- * - Refused while the transfer runs, for invalid configuration and NULL.
+ * - Refused while the transfer runs, for invalid configuration and ADC_NULL_PTR.
  */
 void Ut_Adc_Set_DataConfig_ChangeModeAndInvalid_Handled( void )
 {
@@ -1525,10 +1525,10 @@ void Ut_Adc_Set_DataConfig_ChangeModeAndInvalid_Handled( void )
     TEST_ASSERT_EQUAL( ADC_REQUEST_ERROR, Adc_Set_DataConfig( UT_ADC_PERIPH, &dataConfig ) );
     TEST_ASSERT_EQUAL( ADC_REQUEST_OK, Adc_Set_RegStop( UT_ADC_PERIPH ) );
 
-    dataConfig.DataBuffer = NULL;
+    dataConfig.DataBuffer = ADC_NULL_PTR;
     TEST_ASSERT_EQUAL( ADC_REQUEST_ERROR, Adc_Set_DataConfig( UT_ADC_PERIPH, &dataConfig ) );
-    TEST_ASSERT_EQUAL( ADC_REQUEST_ERROR, Adc_Set_DataConfig( UT_ADC_PERIPH, NULL ) );
-    TEST_ASSERT_EQUAL( ADC_REQUEST_ERROR, Adc_Get_DataConfig( UT_ADC_PERIPH, NULL ) );
+    TEST_ASSERT_EQUAL( ADC_REQUEST_ERROR, Adc_Set_DataConfig( UT_ADC_PERIPH, ADC_NULL_PTR ) );
+    TEST_ASSERT_EQUAL( ADC_REQUEST_ERROR, Adc_Get_DataConfig( UT_ADC_PERIPH, ADC_NULL_PTR ) );
 }
 
 /* ============================ FLAGS AND CHANNELS ========================== */
@@ -1539,7 +1539,7 @@ void Ut_Adc_Set_DataConfig_ChangeModeAndInvalid_Handled( void )
  * \par Expected results
  * - Every flag is reported ACTIVE when its SR bit is set and INACTIVE otherwise.
  * - Clear writes inverted flag mask to SR.
- * - Invalid flag / peripheral / NULL: ADC_REQUEST_ERROR.
+ * - Invalid flag / peripheral / ADC_NULL_PTR: ADC_REQUEST_ERROR.
  */
 void Ut_Adc_Get_Flag_AllFlags_ReportedAndCleared( void )
 {
@@ -1562,7 +1562,7 @@ void Ut_Adc_Get_Flag_AllFlags_ReportedAndCleared( void )
     }
 
     TEST_ASSERT_EQUAL( ADC_REQUEST_ERROR, Adc_Get_Flag( UT_ADC_PERIPH, ADC_FLAG_CNT, &flagState ) );
-    TEST_ASSERT_EQUAL( ADC_REQUEST_ERROR, Adc_Get_Flag( UT_ADC_PERIPH, ADC_FLAG_AWD1, NULL ) );
+    TEST_ASSERT_EQUAL( ADC_REQUEST_ERROR, Adc_Get_Flag( UT_ADC_PERIPH, ADC_FLAG_AWD1, ADC_NULL_PTR ) );
     TEST_ASSERT_EQUAL( ADC_REQUEST_ERROR, Adc_Clear_Flag( ADC_PERIPH_CNT, ADC_FLAG_AWD1 ) );
 }
 
@@ -1587,7 +1587,7 @@ void Ut_Adc_Set_Resolution_AllOptions_RegisterAndReadBack( void )
     }
 
     TEST_ASSERT_EQUAL( ADC_REQUEST_ERROR, Adc_Set_Resolution( UT_ADC_PERIPH, ADC_RESOLUTION_CNT ) );
-    TEST_ASSERT_EQUAL( ADC_REQUEST_ERROR, Adc_Get_Resolution( UT_ADC_PERIPH, NULL ) );
+    TEST_ASSERT_EQUAL( ADC_REQUEST_ERROR, Adc_Get_Resolution( UT_ADC_PERIPH, ADC_NULL_PTR ) );
 }
 
 
@@ -1615,7 +1615,7 @@ void Ut_Adc_Set_SamplingTime_AllOptions_RegisterAndReadBack( void )
     }
 
     TEST_ASSERT_EQUAL( ADC_REQUEST_ERROR, Adc_Set_SamplingTime( UT_ADC_PERIPH, ADC_CHANNEL_CNT, ADC_CHANNEL_SAMPLING_3_CYCLES ) );
-    TEST_ASSERT_EQUAL( ADC_REQUEST_ERROR, Adc_Get_SamplingTime( UT_ADC_PERIPH, ADC_CHANNEL_5, NULL ) );
+    TEST_ASSERT_EQUAL( ADC_REQUEST_ERROR, Adc_Get_SamplingTime( UT_ADC_PERIPH, ADC_CHANNEL_5, ADC_NULL_PTR ) );
 }
 
 
@@ -1733,7 +1733,7 @@ void Ut_Adc_AwdInit_UnsupportedModes_ReturnsError( void )
     awdConfig.AwdId  = ADC_AWD_1;
     UT_ADC_REG->CR2 = ADC_CR2_CONT;
     TEST_ASSERT_EQUAL( ADC_REQUEST_ERROR, Adc_AwdInit( UT_ADC_PERIPH, &awdConfig ) );
-    TEST_ASSERT_EQUAL( ADC_REQUEST_ERROR, Adc_AwdInit( UT_ADC_PERIPH, NULL ) );
+    TEST_ASSERT_EQUAL( ADC_REQUEST_ERROR, Adc_AwdInit( UT_ADC_PERIPH, ADC_NULL_PTR ) );
 
     TEST_ASSERT_BITS_LOW( ADC_CR1_AWDEN | ADC_CR1_JAWDEN, UT_ADC_REG->CR1 );
 }
@@ -1901,7 +1901,7 @@ void Ut_Adc_Dma_InitAndStartFailure_ReturnsError( void )
 
     Ut_Adc_Ignore_PeriphMocks();
     Ut_Adc_Set_ClockDiv4();
-    Dma_Init_StubWithCallback( NULL );
+    Dma_Init_StubWithCallback( ADC_NULL_PTR );
     Dma_Init_IgnoreAndReturn( DMA_REQUEST_ERROR );
 
     TEST_ASSERT_EQUAL( ADC_REQUEST_ERROR, Adc_PeriphInit( &config ) );
@@ -2257,7 +2257,7 @@ static adc_PeriphConfig_t Ut_Adc_Get_PeriphConfig( adc_TransferMode_t xferMode, 
     periphConfig.InjChannelsCnt  = 0u;
 
     periphConfig.DataConfig.TransferMode             = xferMode;
-    periphConfig.DataConfig.DataBuffer               = ( 0u < bufferSize ) ? utAdc_Buffer : NULL;
+    periphConfig.DataConfig.DataBuffer               = ( 0u < bufferSize ) ? utAdc_Buffer : ADC_NULL_PTR;
     periphConfig.DataConfig.BufferSize               = bufferSize;
     periphConfig.DataConfig.BufferMode               = ADC_BUFFER_MODE_ONE_SHOT;
     periphConfig.DataConfig.Dma                      = UT_ADC_DMA;
@@ -2266,7 +2266,7 @@ static adc_PeriphConfig_t Ut_Adc_Get_PeriphConfig( adc_TransferMode_t xferMode, 
     periphConfig.DataConfig.HalfTransferCallback     = Ut_Adc_HalfCallback;
     periphConfig.DataConfig.TransferCompleteCallback = Ut_Adc_CompleteCallback;
     periphConfig.DataConfig.ErrorCallback            = Ut_Adc_ErrorCallback;
-    periphConfig.DataConfig.InjCompleteCallback      = NULL;
+    periphConfig.DataConfig.InjCompleteCallback      = ADC_NULL_PTR;
 
     return ( periphConfig );
 }
