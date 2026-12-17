@@ -621,7 +621,7 @@ adc_ModuleVersion_t Adc_Get_ModuleVersion( void )
  *        (checked by Adc_Set_ClockSource() / Adc_Set_ClockDivider())
  *
  * \param adcConfig [in]: Pointer to module configuration structure \ref adc_Config_t (clock source,
- *                        clock divider, per-peripheral configuration). Must not be NULL.
+ *                        clock divider, per-peripheral configuration). Must not be ADC_NULL_PTR.
  *
  * \return Function processing state. Returns \ref ADC_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref ADC_REQUEST_ERROR.
@@ -763,7 +763,7 @@ adc_RequestState_t Adc_Init( adc_Config_t * const adcConfig )
  *
  * \param periphId      [in]: ADC peripheral identification, value from \ref adc_PeriphId_t
  * \param channelConfig [in]: Pointer to channel configuration structure \ref adc_ChannelConfig_t.
- *                            Must not be NULL.
+ *                            Must not be ADC_NULL_PTR.
  *
  * \return Function processing state. Returns \ref ADC_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref ADC_REQUEST_ERROR.
@@ -1003,7 +1003,7 @@ adc_RequestState_t Adc_Set_ClockSource( adc_ClkSrc_t clkSource )
  * \note  STM32F7 ADC clock source is fixed - \ref ADC_CLK_SRC_PCLK2 is always returned.
  *
  * \param clkSource [out]: Pointer to store the clock source (\ref adc_ClkSrc_t).
- *                         Must not be NULL.
+ *                         Must not be ADC_NULL_PTR.
  *
  * \return Function processing state. Returns \ref ADC_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref ADC_REQUEST_ERROR.
@@ -1097,7 +1097,7 @@ adc_RequestState_t Adc_Set_ClockDivider( adc_ClkDiv_t clkDiv )
  * \brief Reads back the ADC common clock divider
  *
  * \param clkDiv [out]: Pointer to store the current clock divider (\ref adc_ClkDiv_t).
- *                      Must not be NULL.
+ *                      Must not be ADC_NULL_PTR.
  *
  * \return Function processing state. Returns \ref ADC_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref ADC_REQUEST_ERROR.
@@ -1177,7 +1177,7 @@ adc_RequestState_t Adc_Get_ClockDivider( adc_ClkDiv_t * const clkDiv )
  *        Adc_Deinit() first.
  *
  * \param adcConfig [in]: Pointer to peripheral configuration structure \ref adc_PeriphConfig_t.
- *                        Must not be NULL.
+ *                        Must not be ADC_NULL_PTR.
  *
  * \return Function processing state. Returns \ref ADC_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref ADC_REQUEST_ERROR.
@@ -1187,7 +1187,7 @@ adc_RequestState_t Adc_PeriphInit( adc_PeriphConfig_t * const adcConfig )
     adc_RequestState_t  retState    = ADC_REQUEST_ERROR;
     adc_FunctionState_t initStarted = ADC_FUNCTION_INACTIVE;
 
-    /* Complete configuration is validated before any register is modified (NULL included) */
+    /* Complete configuration is validated before any register is modified (ADC_NULL_PTR included) */
     retState = Adc_Check_PeriphConfig( adcConfig );
 
     if( ADC_REQUEST_OK == retState )
@@ -1507,7 +1507,7 @@ adc_RequestState_t Adc_Set_TriggerSrc( adc_PeriphId_t periphId, adc_RegTriggerId
  *
  * \param periphId    [in]: ADC peripheral identification, value from \ref adc_PeriphId_t
  * \param triggerSrc [out]: Pointer to store the current trigger source (\ref adc_RegTriggerId_t).
- *                          Must not be NULL.
+ *                          Must not be ADC_NULL_PTR.
  *
  * \return Function processing state. Returns \ref ADC_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref ADC_REQUEST_ERROR.
@@ -1644,7 +1644,7 @@ adc_RequestState_t Adc_Set_TriggerMode( adc_PeriphId_t periphId, adc_RegTriggerM
  *
  * \param periphId     [in]: ADC peripheral identification, value from \ref adc_PeriphId_t
  * \param triggerMode [out]: Pointer to store the current conversion mode (\ref adc_RegTriggerMode_t).
- *                           Must not be NULL.
+ *                           Must not be ADC_NULL_PTR.
  *
  * \return Function processing state. Returns \ref ADC_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref ADC_REQUEST_ERROR.
@@ -1727,7 +1727,7 @@ adc_RequestState_t Adc_Set_TriggerEdge( adc_PeriphId_t periphId, adc_TriggerEdge
  *
  * \param periphId     [in]: ADC peripheral identification, value from \ref adc_PeriphId_t
  * \param triggerEdge [out]: Pointer to store the current external trigger edge (\ref adc_TriggerEdge_t).
- *                           Must not be NULL.
+ *                           Must not be ADC_NULL_PTR.
  *
  * \return Function processing state. Returns \ref ADC_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref ADC_REQUEST_ERROR.
@@ -2227,7 +2227,7 @@ adc_RequestState_t Adc_Set_InjStop( adc_PeriphId_t periphId )
  *        data register is not read.
  *
  * \param periphId [in]: ADC peripheral identification, value from \ref adc_PeriphId_t
- * \param data    [out]: Pointer to store the conversion result (RAW value). Must not be NULL.
+ * \param data    [out]: Pointer to store the conversion result (RAW value). Must not be ADC_NULL_PTR.
  *
  * \return Function processing state. Returns \ref ADC_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref ADC_REQUEST_ERROR.
@@ -2268,7 +2268,7 @@ adc_RequestState_t Adc_Get_RegData( adc_PeriphId_t periphId, adc_Data_t * const 
  *
  * \param periphId [in]: ADC peripheral identification, value from \ref adc_PeriphId_t
  * \param rankId   [in]: Injected rank, value from \ref adc_InjSequenceId_t
- * \param data    [out]: Pointer to store the conversion result (RAW value). Must not be NULL.
+ * \param data    [out]: Pointer to store the conversion result (RAW value). Must not be ADC_NULL_PTR.
  *
  * \return Function processing state. Returns \ref ADC_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref ADC_REQUEST_ERROR.
@@ -2300,7 +2300,7 @@ adc_RequestState_t Adc_Get_InjData( adc_PeriphId_t periphId, adc_InjSequenceId_t
  * is initialized. The transfer starts with the next Adc_Set_RegStart().
  *
  * \note  The configuration is validated as for a used regular group - DMA / ISR mode require
- *        DataBuffer, POLL mode allows DataBuffer == NULL (manual polling by Adc_Get_RegData()).
+ *        DataBuffer, POLL mode allows DataBuffer == ADC_NULL_PTR (manual polling by Adc_Get_RegData()).
  *        The configuration is copied, dataConfig may be a temporary variable.
  *
  * \pre   No regular or injected conversion may be ongoing and the regular data transfer must not
@@ -2309,7 +2309,7 @@ adc_RequestState_t Adc_Get_InjData( adc_PeriphId_t periphId, adc_InjSequenceId_t
  *
  * \param periphId   [in]: ADC peripheral identification, value from \ref adc_PeriphId_t
  * \param dataConfig [in]: Pointer to data transfer configuration \ref adc_DataConfig_t.
- *                         Must not be NULL.
+ *                         Must not be ADC_NULL_PTR.
  *
  * \return Function processing state. Returns \ref ADC_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref ADC_REQUEST_ERROR.
@@ -2387,7 +2387,7 @@ adc_RequestState_t Adc_Set_DataConfig( adc_PeriphId_t periphId, const adc_DataCo
  *
  * \param periphId    [in]: ADC peripheral identification, value from \ref adc_PeriphId_t
  * \param dataConfig [out]: Pointer to store the data transfer configuration \ref adc_DataConfig_t.
- *                          Must not be NULL.
+ *                          Must not be ADC_NULL_PTR.
  *
  * \return Function processing state. Returns \ref ADC_REQUEST_OK if request was processed
  *         without problems. Otherwise (also if no data transfer is initialized) returns
@@ -2425,7 +2425,7 @@ adc_RequestState_t Adc_Get_DataConfig( adc_PeriphId_t periphId, adc_DataConfig_t
  *
  * \param periphId   [in]: ADC peripheral identification, value from \ref adc_PeriphId_t
  * \param flagId     [in]: Event flag identification, value from \ref adc_FlagId_t
- * \param flagState [out]: Pointer to store the flag state (\ref adc_FlagState_t). Must not be NULL.
+ * \param flagState [out]: Pointer to store the flag state (\ref adc_FlagState_t). Must not be ADC_NULL_PTR.
  *
  * \return Function processing state. Returns \ref ADC_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref ADC_REQUEST_ERROR.
@@ -2562,7 +2562,7 @@ adc_RequestState_t Adc_Set_Resolution( adc_PeriphId_t periphId, adc_Resolution_t
  *
  * \param periphId    [in]: ADC peripheral identification, value from \ref adc_PeriphId_t
  * \param channelRes [out]: Pointer to store the current resolution (\ref adc_Resolution_t).
- *                          Must not be NULL.
+ *                          Must not be ADC_NULL_PTR.
  *
  * \return Function processing state. Returns \ref ADC_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref ADC_REQUEST_ERROR.
@@ -2676,7 +2676,7 @@ adc_RequestState_t Adc_Set_SamplingTime( adc_PeriphId_t periphId, adc_ChannelId_
  * \param periphId      [in]: ADC peripheral identification, value from \ref adc_PeriphId_t
  * \param channelId     [in]: ADC channel identification, value from \ref adc_ChannelId_t
  * \param samplingTime [out]: Pointer to store the current sampling time (\ref adc_ChannelSampling_t).
- *                            Must not be NULL.
+ *                            Must not be ADC_NULL_PTR.
  *
  * \return Function processing state. Returns \ref ADC_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref ADC_REQUEST_ERROR.
@@ -2793,7 +2793,7 @@ adc_RequestState_t Adc_Set_ChannelInput( adc_PeriphId_t periphId, adc_ChannelId_
  * \param periphId      [in]: ADC peripheral identification, value from \ref adc_PeriphId_t
  * \param channelId     [in]: ADC channel identification, value from \ref adc_ChannelId_t
  * \param channelInput [out]: Pointer to store the last selected channel input (\ref adc_ChannelInput_t).
- *                            Must not be NULL.
+ *                            Must not be ADC_NULL_PTR.
  *
  * \return Function processing state. Returns \ref ADC_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref ADC_REQUEST_ERROR.
@@ -2842,7 +2842,7 @@ adc_RequestState_t Adc_Get_ChannelInput( adc_PeriphId_t periphId, adc_ChannelId_
  *
  * \param periphId  [in]: ADC peripheral identification, value from \ref adc_PeriphId_t
  * \param awdConfig [in]: Pointer to Analog Watch-dog configuration structure \ref adc_AwdConfig_t.
- *                        Must not be NULL.
+ *                        Must not be ADC_NULL_PTR.
  *
  * \return Function processing state. Returns \ref ADC_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref ADC_REQUEST_ERROR.
@@ -3006,8 +3006,8 @@ adc_RequestState_t Adc_Set_AwdThresholds( adc_PeriphId_t periphId,
  *
  * \param periphId       [in]: ADC peripheral identification, value from \ref adc_PeriphId_t
  * \param awdId          [in]: Analog Watch-dog identification, value from \ref adc_AwdId_t
- * \param lowThreshold  [out]: Pointer to store the lower comparison threshold. Must not be NULL.
- * \param highThreshold [out]: Pointer to store the upper comparison threshold. Must not be NULL.
+ * \param lowThreshold  [out]: Pointer to store the lower comparison threshold. Must not be ADC_NULL_PTR.
+ * \param highThreshold [out]: Pointer to store the upper comparison threshold. Must not be ADC_NULL_PTR.
  *
  * \return Function processing state. Returns \ref ADC_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref ADC_REQUEST_ERROR.
@@ -3083,7 +3083,7 @@ adc_RequestState_t Adc_Set_AwdFilter( adc_PeriphId_t periphId,
  * \param periphId   [in]: ADC peripheral identification, value from \ref adc_PeriphId_t
  * \param awdId      [in]: Analog Watch-dog identification, value from \ref adc_AwdId_t
  * \param awdFilter [out]: Pointer to store the current event filtering (\ref adc_AwdFilter_t).
- *                         Must not be NULL.
+ *                         Must not be ADC_NULL_PTR.
  *
  * \return Function processing state. Returns \ref ADC_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref ADC_REQUEST_ERROR.
@@ -3267,7 +3267,7 @@ static adc_RequestState_t Adc_Check_ChannelInput( adc_PeriphId_t periphId, adc_C
  * \param periphId     [in]: ADC peripheral identification, value from \ref adc_PeriphId_t
  * \param channelSlot  [in]: Pointer to validated slot
  * \param channelTable [in/out]: Per-channel pointer to the first slot using the channel, collected
- *                               so far over both groups (NULL == channel not used yet)
+ *                               so far over both groups (ADC_NULL_PTR == channel not used yet)
  *
  * \return Returns \ref ADC_REQUEST_OK if the slot channel, input and sampling time are valid (sampling
  *         time satisfies the minimum of the input at the active ADC clock) and the channel has no
@@ -3331,7 +3331,7 @@ static adc_RequestState_t Adc_Check_ChannelSlot( adc_PeriphId_t periphId,
  *
  * \param adcConfig [in]: Pointer to peripheral configuration structure \ref adc_PeriphConfig_t
  *
- * \return Returns \ref ADC_REQUEST_OK if the configuration is valid. Otherwise (or for NULL pointer)
+ * \return Returns \ref ADC_REQUEST_OK if the configuration is valid. Otherwise (or for ADC_NULL_PTR pointer)
  *         returns \ref ADC_REQUEST_ERROR.
  */
 static adc_RequestState_t Adc_Check_PeriphConfig( const adc_PeriphConfig_t * const adcConfig )
@@ -3924,7 +3924,7 @@ static adc_RequestState_t Adc_Set_RegDiscontMode( adc_PeriphId_t periphId, uint3
  * See \ref Adc_AwdInit() for the supported modes and the channel rules.
  *
  * \param periphId    [in]: ADC peripheral identification (validated by the caller)
- * \param awdConfig   [in]: Analog watch-dog configuration (not NULL, mode and channel validated here)
+ * \param awdConfig   [in]: Analog watch-dog configuration (not ADC_NULL_PTR, mode and channel validated here)
  * \param llChannels [out]: LL encoding of the monitored channels, written only for a valid configuration
  *
  * \return Returns \ref ADC_REQUEST_OK for a valid configuration. Otherwise returns \ref ADC_REQUEST_ERROR.
@@ -3996,7 +3996,7 @@ static adc_RequestState_t Adc_Get_AwdChannels( adc_PeriphId_t periphId, const ad
 /**
  * \brief Configures a GPIO pin as analog input without pull (GPIO port clock is enabled by Gpio_Init())
  *
- * \param pinConfig [in]: Pointer to pin identification from adc_GpioPeriphConfig[]. Must not be NULL.
+ * \param pinConfig [in]: Pointer to pin identification from adc_GpioPeriphConfig[]. Must not be ADC_NULL_PTR.
  *
  * \return Function processing state. Returns \ref ADC_REQUEST_OK if request
  *         was processed without problems. Otherwise (also for unwired pin) returns \ref ADC_REQUEST_ERROR.
@@ -4183,7 +4183,7 @@ static adc_RequestState_t Adc_Set_Delay( adc_TimeUs_t delayUs )
  * \brief Calculates ADC clock frequency for a clock divider (PCLK2 / divider)
  *
  * \param clkDiv     [in]: ADC clock divider, value from \ref adc_ClkDiv_t
- * \param clkFreqHz [out]: Pointer to store the ADC clock frequency in Hz. Must not be NULL.
+ * \param clkFreqHz [out]: Pointer to store the ADC clock frequency in Hz. Must not be ADC_NULL_PTR.
  *
  * \return Function processing state. Returns \ref ADC_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref ADC_REQUEST_ERROR.
@@ -4222,7 +4222,7 @@ static adc_RequestState_t Adc_Get_ClockFreq( adc_ClkDiv_t clkDiv, adc_FreqHz_t *
 /**
  * \brief Returns the active ADC clock frequency (clock divider configured in HW)
  *
- * \param clkFreqHz [out]: Pointer to store the ADC clock frequency in Hz. Must not be NULL.
+ * \param clkFreqHz [out]: Pointer to store the ADC clock frequency in Hz. Must not be ADC_NULL_PTR.
  *
  * \return Function processing state. Returns \ref ADC_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref ADC_REQUEST_ERROR.
@@ -4356,7 +4356,7 @@ static adc_RequestState_t Adc_Check_SamplingTime( adc_ChannelInput_t channelInpu
  * \brief Validates data transfer configuration
  *
  * - TransferMode and BufferMode must be valid.
- * - DataBuffer == NULL is allowed only in POLL mode (manual polling by Adc_Get_RegData()) or
+ * - DataBuffer == ADC_NULL_PTR is allowed only in POLL mode (manual polling by Adc_Get_RegData()) or
  *   if the regular group is not used (injected group only). Otherwise BufferSize must be > 0.
  * - Mode specific rules are checked by the mode handler (DMA: DMA stream of the ADC request,
  *   buffer size limit).
@@ -4545,7 +4545,7 @@ static adc_RequestState_t Adc_Set_XferStop( adc_PeriphId_t periphId )
  * \brief Returns CMSIS register pointer of an ADC peripheral (for data transfer handlers)
  *
  * \param periphId   [in]: ADC peripheral identification, value from \ref adc_PeriphId_t
- * \param periphReg [out]: Pointer to store the register pointer. Must not be NULL.
+ * \param periphReg [out]: Pointer to store the register pointer. Must not be ADC_NULL_PTR.
  *
  * \return Function processing state. Returns \ref ADC_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref ADC_REQUEST_ERROR.
@@ -4573,7 +4573,7 @@ adc_RequestState_t Adc_Get_PeriphReg( adc_PeriphId_t periphId, ADC_TypeDef ** co
  * \brief Returns data transfer context of an ADC peripheral (for data transfer handlers)
  *
  * \param periphId     [in]: ADC peripheral identification, value from \ref adc_PeriphId_t
- * \param xferContext [out]: Pointer to store the context pointer. Must not be NULL.
+ * \param xferContext [out]: Pointer to store the context pointer. Must not be ADC_NULL_PTR.
  *
  * \return Function processing state. Returns \ref ADC_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref ADC_REQUEST_ERROR.
