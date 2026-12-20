@@ -76,7 +76,7 @@ static volatile adc_FunctionState_t adc_IsrLineOwned[ ADC_PERIPH_CNT ];
  * \brief Checks ISR related part of the data transfer configuration
  *
  * \param periphId   [in]: ADC peripheral identification, value from \ref adc_PeriphId_t
- * \param dataConfig [in]: Pointer to data transfer configuration. Must not be NULL.
+ * \param dataConfig [in]: Pointer to data transfer configuration. Must not be ADC_NULL_PTR.
  *
  * \return Returns \ref ADC_REQUEST_OK if the ADC interrupt is available for the peripheral.
  *         Otherwise returns \ref ADC_REQUEST_ERROR.

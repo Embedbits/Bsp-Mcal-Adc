@@ -604,21 +604,21 @@ typedef void ( adc_ErrCallback_t )( adc_ErrorId_t errorId );
  */
 typedef struct
 {
-    adc_TransferMode_t  TransferMode;             /**< Data transfer mode (DMA / ISR / POLL)                         */
-    adc_Data_t         *DataBuffer;               /**< Buffer for regular conversion results. Must not be NULL.      */
-    adc_BufferSize_t    BufferSize;               /**< Buffer size in count of adc_Data_t items (> 0)                */
-    adc_BufferMode_t    BufferMode;               /**< One shot / circular buffer handling                           */
+    adc_TransferMode_t  TransferMode;             /**< Data transfer mode (DMA / ISR / POLL)                            */
+    adc_Data_t         *DataBuffer;               /**< Buffer for regular conversion results. Must not be ADC_NULL_PTR. */
+    adc_BufferSize_t    BufferSize;               /**< Buffer size in count of adc_Data_t items (> 0)                   */
+    adc_BufferMode_t    BufferMode;               /**< One shot / circular buffer handling                              */
 
-    adc_DmaPeriphId_t   DmaPeriphId;              /**< DMA peripheral (DMA mode only)                                */
-    adc_DmaChannelId_t  DmaChannelId;             /**< DMA channel (DMA mode only)                                   */
-    adc_DmaPriority_t   DmaPriority;              /**< DMA channel priority (DMA mode only)                          */
+    adc_DmaPeriphId_t   DmaPeriphId;              /**< DMA peripheral (DMA mode only)                                   */
+    adc_DmaChannelId_t  DmaChannelId;             /**< DMA channel (DMA mode only)                                      */
+    adc_DmaPriority_t   DmaPriority;              /**< DMA channel priority (DMA mode only)                             */
 
-    adc_IrqPrio_t       IrqPriority;              /**< ADC (ISR mode) / DMA (DMA mode) interrupt priority            */
+    adc_IrqPrio_t       IrqPriority;              /**< ADC (ISR mode) / DMA (DMA mode) interrupt priority               */
 
-    adc_Callback_t     *HalfTransferCallback;     /**< Buffer half filled. ADC_NULL_PTR if not used.                 */
-    adc_Callback_t     *TransferCompleteCallback; /**< Buffer filled. ADC_NULL_PTR if not used.                      */
-    adc_ErrCallback_t  *ErrorCallback;            /**< Transfer error. ADC_NULL_PTR if not used.                     */
-    adc_Callback_t     *InjCompleteCallback;      /**< Injected sequence converted (JEOS). ADC_NULL_PTR if not used. */
+    adc_Callback_t     *HalfTransferCallback;     /**< Buffer half filled. ADC_NULL_PTR if not used.                    */
+    adc_Callback_t     *TransferCompleteCallback; /**< Buffer filled. ADC_NULL_PTR if not used.                         */
+    adc_ErrCallback_t  *ErrorCallback;            /**< Transfer error. ADC_NULL_PTR if not used.                        */
+    adc_Callback_t     *InjCompleteCallback;      /**< Injected sequence converted (JEOS). ADC_NULL_PTR if not used.    */
 }   adc_DataConfig_t;
 
 /**
@@ -1285,21 +1285,21 @@ typedef void ( adc_ErrCallback_t )( adc_ErrorId_t errorId );
  */
 typedef struct
 {
-    adc_TransferMode_t  TransferMode;             /**< Data transfer mode (DMA / ISR / POLL)                         */
-    adc_Data_t         *DataBuffer;               /**< Buffer for regular conversion results. Must not be NULL.      */
-    adc_BufferSize_t    BufferSize;               /**< Buffer size in count of adc_Data_t items (> 0)                */
-    adc_BufferMode_t    BufferMode;               /**< One shot / circular buffer handling                           */
+    adc_TransferMode_t  TransferMode;             /**< Data transfer mode (DMA / ISR / POLL)                            */
+    adc_Data_t         *DataBuffer;               /**< Buffer for regular conversion results. Must not be ADC_NULL_PTR. */
+    adc_BufferSize_t    BufferSize;               /**< Buffer size in count of adc_Data_t items (> 0)                   */
+    adc_BufferMode_t    BufferMode;               /**< One shot / circular buffer handling                              */
 
-    adc_DmaPeriphId_t   DmaPeriphId;              /**< DMA peripheral (DMA mode only)                                */
-    adc_DmaChannelId_t  DmaChannelId;             /**< DMA stream (DMA mode only)                                    */
-    adc_DmaPriority_t   DmaPriority;              /**< DMA stream priority (DMA mode only)                           */
+    adc_DmaPeriphId_t   DmaPeriphId;              /**< DMA peripheral (DMA mode only)                                   */
+    adc_DmaChannelId_t  DmaChannelId;             /**< DMA stream (DMA mode only)                                       */
+    adc_DmaPriority_t   DmaPriority;              /**< DMA stream priority (DMA mode only)                              */
 
-    adc_IrqPrio_t       IrqPriority;              /**< ADC (ISR mode) / DMA (DMA mode) interrupt priority            */
+    adc_IrqPrio_t       IrqPriority;              /**< ADC (ISR mode) / DMA (DMA mode) interrupt priority               */
 
-    adc_Callback_t     *HalfTransferCallback;     /**< Buffer half filled. ADC_NULL_PTR if not used.                 */
-    adc_Callback_t     *TransferCompleteCallback; /**< Buffer filled. ADC_NULL_PTR if not used.                      */
-    adc_ErrCallback_t  *ErrorCallback;            /**< Transfer error. ADC_NULL_PTR if not used.                     */
-    adc_Callback_t     *InjCompleteCallback;      /**< Injected sequence converted (JEOS). ADC_NULL_PTR if not used. */
+    adc_Callback_t     *HalfTransferCallback;     /**< Buffer half filled. ADC_NULL_PTR if not used.                    */
+    adc_Callback_t     *TransferCompleteCallback; /**< Buffer filled. ADC_NULL_PTR if not used.                         */
+    adc_ErrCallback_t  *ErrorCallback;            /**< Transfer error. ADC_NULL_PTR if not used.                        */
+    adc_Callback_t     *InjCompleteCallback;      /**< Injected sequence converted (JEOS). ADC_NULL_PTR if not used.    */
 }   adc_DataConfig_t;
 
 /**

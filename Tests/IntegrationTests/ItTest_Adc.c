@@ -281,7 +281,7 @@ void It_Adc_Init_ClockConfiguration_ReadBack( void )
  * \brief   Adc_Init() on target rejects invalid configurations.
  *
  * \details Calls Adc_Init() with:
- * - NULL configuration,
+ * - ADC_NULL_PTR configuration,
  * - DAC1 output 1 as input of channel 15 (channel without the internal connection),
  * - 6-bit resolution (not supported by the 16-bit ADC),
  * - configuration slot with identification of another peripheral.
